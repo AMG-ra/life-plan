@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Life Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one column, big picture on top flowing down to this week; chapter strip as the hero. */
+:root{
+  --bg:#f4f6f9; --surface:#ffffff; --fg:#141922; --muted:#5a6474; --line:#dde2ea;
+  --accent:#2f5bd3; --accent-soft:#e7edfc; --good:#2f8a57; --good-soft:#e5f3eb;
+  --decide:#a86b12; --decide-soft:#fbf1df;
+  --push:#a8581c; --push-soft:#f4e3d3; --shade:#eef1f5; --urgent:#c4302b; --urgent-soft:#fce8e6;
+  --hero-bg:#e8eefc; --hero-grid:rgba(47,91,211,.09); --hero-line:#d2dbf4;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1117; --surface:#161b24; --fg:#e6e9ef; --muted:#97a0ae; --line:#283040;
+    --accent:#7c9cff; --accent-soft:#1c2744; --good:#5cc58a; --good-soft:#15291f;
+    --decide:#e2ac52; --decide-soft:#2e2414; color-scheme:dark;
+    --push:#d9894b; --push-soft:#35241a; --shade:#1b212c; --urgent:#ff7b72; --urgent-soft:#3b1a18;
+    --hero-bg:#121a2d; --hero-grid:rgba(124,156,255,.08); --hero-line:#243152;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1117; --surface:#161b24; --fg:#e6e9ef; --muted:#97a0ae; --line:#283040;
+  --accent:#7c9cff; --accent-soft:#1c2744; --good:#5cc58a; --good-soft:#15291f;
+  --decide:#e2ac52; --decide-soft:#2e2414; color-scheme:dark;
+  --push:#d9894b; --push-soft:#35241a; --shade:#1b212c; --urgent:#ff7b72; --urgent-soft:#3b1a18;
+  --hero-bg:#121a2d; --hero-grid:rgba(124,156,255,.08); --hero-line:#243152;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+.refresh{flex:none;white-space:nowrap}
+.nav-links{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.tabs{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+@media (max-width:560px){.tabs a{padding:7px 11px}.nav .wrap{gap:6px}.nav .btn.refresh{font-size:0;padding:5px 10px}.nav .btn.refresh::first-letter{font-size:16px}.nav .save{font-size:0;gap:0}}
+.tabs a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;white-space:nowrap}
+.tabs a:hover{background:var(--surface);color:var(--fg)}
+.tabs a.on{background:var(--fg);color:var(--bg)}
+.slim{margin-top:20px;border-radius:16px;overflow:hidden;color:#fff;background:#1d2633 url("hero.jpg") center 42%/cover no-repeat;position:relative}
+.slim::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,20,.35) 0%,rgba(8,12,20,.72) 100%)}
+.slim-in{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-height:168px;padding:28px clamp(16px,4vw,40px) 22px}
+.slim-title{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(28px,4.5vw,40px);letter-spacing:-.02em;line-height:1;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.slim .stats{margin-top:0}
+.slim .chip,.hero .chip{color:var(--fg)}
+.save{font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.save::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted)}
+.save[data-s="saved"]::before{background:var(--good)}
+.save[data-s="saving"]::before,.save[data-s="unsaved"]::before{background:var(--accent)}
+.save[data-s="local"]::before,.save[data-s="readonly"]::before{background:var(--decide)}
+
+/* hero */
+.hero{position:relative;margin-top:20px;padding:56px clamp(16px,4vw,40px) 28px;border-radius:16px;overflow:hidden;color:#fff;background:#1d2633 url("hero.jpg") center 42%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,20,.62) 0%,rgba(8,12,20,.30) 48%,rgba(8,12,20,.72) 100%);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero .sub,.hero .ns-label{color:rgba(255,255,255,.85)}
+.hero textarea.sub-f{color:rgba(255,255,255,.88);margin:8px 0 0 -9px;width:calc(100% + 18px);max-width:70ch}
+.hero textarea.ns{margin-left:-9px;width:calc(100% + 18px);color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.hero .f::placeholder{color:rgba(255,255,255,.72);opacity:1}
+.hero .f:hover{border-color:rgba(255,255,255,.4)}
+.hero .f:focus{border-color:#fff;background:rgba(8,12,20,.5)}
+.hero .seg{color:var(--fg)}
+.hero .seg.s-outline{background:color-mix(in srgb,var(--surface) 82%,transparent);border-color:rgba(255,255,255,.55)}
+.hero h1{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(34px,6vw,54px);letter-spacing:-.02em;line-height:1;margin:0}
+.hero .sub{color:var(--muted);margin:10px 0 0}
+.ns-label{display:block;margin-top:28px;font-size:13px;font-weight:600;color:var(--muted)}
+textarea.ns{font-family:var(--display);font-stretch:95%;font-size:clamp(20px,3vw,26px);font-weight:600;line-height:1.25;margin-top:6px;letter-spacing:-.01em}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:13px;font-weight:500;padding:5px 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.chip.now{background:var(--accent-soft);border-color:transparent;color:var(--fg)}
+.chip.dec{background:var(--decide-soft);border-color:transparent}
+.strip-wrap{overflow-x:auto;margin-top:6px;padding-bottom:4px}
+.hero textarea.strip-title{margin:28px 0 0 -9px;width:calc(100% + 18px);max-width:40ch;font-family:var(--display);font-stretch:105%;font-weight:700;font-size:20px;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.strip{display:grid;grid-template-columns:repeat(var(--n),minmax(170px,1fr));gap:8px}
+.seg{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px 14px;position:relative;overflow:hidden}
+.seg::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--line)}
+.seg.s-done::before{background:var(--good)}
+.seg.s-current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.seg.s-current::before{background:var(--accent)}
+.seg.s-outline{background:transparent;border-style:dashed}
+.seg .k{font-family:var(--display);font-weight:700;font-size:15px}
+.seg .d{font-size:12.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.seg .g{font-size:13px;margin-top:8px;line-height:1.35}
+.seg .st{font-size:11.5px;font-weight:600;margin-top:8px;color:var(--muted)}
+.seg.s-current .st{color:var(--accent)}
+.seg.s-done .st{color:var(--good)}
+
+/* sections */
+section{padding-block:40px 8px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px}
+.sec-head h2{font-family:var(--display);font-stretch:105%;font-weight:700;font-size:24px;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted);font-size:14px;max-width:62ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px}
+.lbl{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:14px 6px 2px}
+
+/* fields */
+.f{width:100%;display:block;border:1px solid transparent;background:transparent;font:inherit;color:inherit;padding:7px 9px;border-radius:7px;resize:none;min-width:0}
+textarea.f{overflow:hidden}
+.f::placeholder{color:var(--muted);opacity:.75}
+.f:hover{border-color:var(--line)}
+.f:focus{outline:none;border-color:var(--accent);background:var(--bg)}
+select.f{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:22px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 12px) 50%,calc(100% - 8px) 50%;background-size:4px 4px;background-repeat:no-repeat}
+select.f option{background:var(--surface);color:var(--fg)}
+.dpick{position:relative;display:block;cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dpick .ph{color:var(--muted)}
+.dpick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;font:inherit}
+.dpick:focus-within{border-color:var(--accent);background:var(--bg)}
+.day-date .dpick{width:auto;display:inline-block}
+.push-note{font-family:var(--body);font-size:12.5px;font-weight:600;color:var(--push);background:var(--push-soft);border-radius:999px;padding:2px 9px;vertical-align:4px;margin-left:6px;cursor:help}
+input[type="checkbox"]{width:18px;height:18px;accent-color:var(--accent);cursor:pointer;margin:0}
+
+/* grid rows */
+.row{display:grid;gap:4px;align-items:start;padding:4px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row.head{font-size:12px;font-weight:600;color:var(--muted);padding:8px 0 6px}
+.row.head>div{padding:0 9px}
+.hz-scroll{overflow-x:auto}
+.hz{min-width:min-content}
+.hz .row{grid-template-columns:150px repeat(var(--cols),minmax(170px,1fr)) 40px}
+.hcell{display:flex;align-items:center;gap:2px;padding:0 !important;min-width:0}
+.hcell .hlabel{font-size:12.5px;font-weight:600;color:var(--muted);padding:4px 6px}
+.hbtns{display:flex;flex:none}
+.tline{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.mv{display:flex;gap:2px;opacity:.55}
+.tk .row:hover .mv,.hz .row:hover .mv,.lp .row:hover .mv,.wtask:hover .mv,.mv:focus-within{opacity:1}
+.x.sm{min-width:24px;height:24px;font-size:14px;margin-top:0;padding:0 4px}
+.hz .area .f{font-weight:600}
+.cell.decide .f{background:var(--decide-soft);border:1px dashed var(--decide)}
+.cell.decide .f:focus{border-style:solid}
+.hz .cell{position:relative}
+.lt{position:absolute;top:-10px;right:6px;display:none;gap:3px;z-index:3}
+.hz .cell:hover .lt,.hz .cell:focus-within .lt{display:flex}
+.lt button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;font-size:12px;font-weight:700;min-width:26px;height:22px;padding:0 6px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.lt button:hover{color:var(--accent);border-color:var(--accent)}
+.ph .row{grid-template-columns:28px minmax(0,1fr) 150px 150px minmax(0,1.6fr) 118px 40px}
+.ph .letter{font-family:var(--display);font-weight:700;padding:7px 0 0 9px}
+.tk .row{grid-template-columns:minmax(0,1.2fr) 140px 112px 140px minmax(0,1.6fr) 40px}
+.wk .row{grid-template-columns:minmax(0,1fr) 180px minmax(0,1.4fr)}
+.wk .tname{padding:7px 9px;font-weight:500}
+.wk .tg{padding-top:7px}
+.wk .chk{display:flex;align-items:center;gap:8px;padding:7px 9px;font-size:13.5px;color:var(--muted)}
+.lp .row{grid-template-columns:36px minmax(250px,1.4fr) minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.9fr) 40px}
+.cb{display:flex;justify-content:center;padding-top:9px}
+.row.done .f{color:var(--muted);text-decoration:line-through}
+.dt .row{grid-template-columns:36px minmax(0,1fr) 200px 40px}
+.day-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px}
+.day-bar .chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted)}
+.day-date{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:10px}
+.day-date .f{width:auto}
+.stale{background:var(--decide-soft);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.arch-list{list-style:none;margin:0;padding:4px 0 2px}
+.arch-list li{display:flex;gap:8px;padding:3px 0;font-size:14px}
+.arch-list .mk{width:16px;flex:none;color:var(--muted)}
+.arch-list li.ok .mk{color:var(--good)}
+.arch-list li:not(.ok) .tx{color:var(--muted)}
+.arch-list .for{color:var(--muted);font-size:12.5px}
+.arch-head{font-family:var(--display);font-weight:700;font-size:17px;margin:26px 0 4px}
+.pk .row{grid-template-columns:minmax(0,1fr) 40px}
+.notes{padding:8px}
+textarea.scratch{min-height:220px;line-height:1.6;white-space:pre-wrap}
+
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--muted);white-space:nowrap}
+.tag.t1{background:var(--push-soft);color:var(--push)}
+.tag.k{background:transparent;border:1px solid var(--line)}
+.tag.mt{background:var(--good-soft);color:var(--good)}
+.next-ch{margin-top:18px;border-top:1px dashed var(--line);padding-top:10px}
+.nx-toggle{font-size:14px;font-weight:600;color:var(--fg);padding-left:0}
+.nx-toggle span{color:var(--muted);font-weight:500}
+.next-body{margin-top:8px;padding:12px;border:1px dashed var(--line);border-radius:12px}
+.next-body .card{background:transparent}
+.coming{font-size:13.5px;color:var(--muted);padding:0 0 10px}
+.coming b{color:var(--fg);font-weight:600}
+.tag.nx{background:transparent;color:var(--muted);border:1px dashed var(--muted)}
+.key.next{color:var(--muted);border:1px dashed var(--muted)}
+.tk .row.pri-next{box-shadow:inset 3px 0 0 var(--line)}
+.tk .row.pri-next .f:not(:focus){color:var(--muted)}
+.tk .row.pri-next .tgt textarea.f:not(:focus){border:1px dashed var(--line)}
+.key{font-weight:600;padding:1px 7px;border-radius:999px}
+.key.push{background:var(--push-soft);color:var(--push)}
+.key.maint{background:var(--good-soft);color:var(--good)}
+.tk .row.pri-push{box-shadow:inset 3px 0 0 var(--push)}
+.tk .row.pri-maint{box-shadow:inset 3px 0 0 var(--good)}
+.tk .row.pri-push .tgt textarea.f:not(:focus){background:var(--push-soft)}
+.tk .row.pri-maint .tgt textarea.f:not(:focus){background:var(--good-soft)}
+.wtask.pri-push{box-shadow:inset 3px 0 0 var(--push)}
+.wtask.pri-maint{box-shadow:inset 3px 0 0 var(--good)}
+.wtask .wt-target .f:not(:focus){background:var(--shade)}
+.more{border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:500;padding:1px 9px 5px;border-radius:6px;text-align:left}
+.more:hover,.more.on{color:var(--accent)}
+.detail{grid-column:1 / -1;background:var(--bg);border-radius:10px;padding:2px 10px 12px;margin:2px 6px 8px}
+.detail .lbl{margin-left:0}
+.tgt{display:flex;align-items:flex-start;gap:4px}
+.num{width:64px !important;flex:none;font-variant-numeric:tabular-nums}
+.pw{font-size:13px;color:var(--muted);padding-top:8px;white-space:nowrap}
+.steps{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.step{display:flex;align-items:center;gap:6px}
+.step.done .f{color:var(--muted);text-decoration:line-through}
+.warn{background:var(--decide-soft);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+.wk-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.btn.sm{padding:5px 12px;font-size:13.5px}
+.wk-label{font-weight:600;font-variant-numeric:tabular-nums;padding:0 4px}
+.cnt{display:flex;align-items:center;gap:6px}
+.cnt .pw{padding-top:0}
+.ok{font-size:12px;font-weight:600;color:var(--good)}
+.hint{font-size:13px;color:var(--muted);padding:2px 9px 4px}
+.hint b{color:var(--fg);font-weight:600}
+.weeks-list{display:flex;flex-wrap:wrap;gap:6px}
+.weeks-list button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:6px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.weeks-list button:hover{border-color:var(--muted)}
+.weeks-list button.cur{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.weeks-list span{color:var(--muted)}
+.wtask{border-top:2px solid color-mix(in srgb,var(--line) 70%,var(--muted));padding:12px 4px 10px}
+.wtask:first-child{border-top:0}
+.wt-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:0 5px}
+.wt-name{font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.wt-name.grow{flex:1}
+.wt-name input[type="checkbox"]{flex:none}
+.wtask.done .wt-name .f{color:var(--muted);text-decoration:line-through}
+.review{padding:12px 14px}
+.review.is-done{border-color:var(--good)}
+.rv-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.rv-head .ok{font-size:13px}
+.review .lbl{margin-left:0}
+.fin .row{opacity:.85}
+.lp .row.urgent{background:var(--urgent-soft);box-shadow:inset 4px 0 0 var(--urgent);border-radius:8px;border-top-color:transparent}
+.lp .row.urgent + .row{border-top-color:transparent}
+.lp .row.urgent .f:not(:focus){color:var(--fg)}
+.tl-r{display:flex;align-items:center;gap:4px;flex:none}
+.lp .tline{flex-wrap:wrap}
+.lp .more,.urg-btn{white-space:nowrap}
+.urg-btn{border:1px solid transparent;background:transparent;color:var(--muted);font-size:11.5px;font-weight:600;border-radius:999px;padding:1px 8px;opacity:.55}
+.lp .row:hover .urg-btn,.urg-btn:focus-visible{opacity:1;border-color:var(--line)}
+.urg-btn.on{opacity:1;background:var(--urgent);color:#fff;border-color:var(--urgent)}
+:root[data-theme="dark"] .urg-btn.on{color:#1a0c0b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .urg-btn.on{color:#1a0c0b}}
+.fin-d{display:block;padding:0 9px 4px;font-size:12px}
+.ch-banner{margin:24px 0 28px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.ch-banner.cur{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.ch-k{font-size:12.5px;font-weight:600;color:var(--accent)}
+.ch-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-top:2px}
+.ch-name{font-family:var(--display);font-stretch:108%;font-weight:800;font-size:clamp(22px,3vw,28px);letter-spacing:-.01em}
+.ch-dates{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ch-goal{margin-top:6px;font-size:14.5px}
+.ch-goal span{color:var(--muted);font-weight:600}
+.ch-pri{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ch-pri:empty{display:none}
+#this-week{padding-top:8px}
+.skipped{font-size:13px;color:var(--muted);margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.chipbtn{border:1px dashed var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:3px 10px;font-size:12.5px}
+.chipbtn:hover{border-color:var(--muted)}
+.wt-name.grow .f{flex:1;min-width:140px;font-weight:600}
+.wt-ctl .chk{padding:0}
+.wt-target{margin-top:4px}
+.wt-target .f{font-size:14px}
+.subs{display:flex;flex-direction:column;gap:1px;margin:2px 0 0 14px;border-left:2px solid var(--line);padding-left:8px}
+.subs:empty{display:none}
+.sub{display:flex;align-items:center;gap:6px}
+.sub.done .f{color:var(--muted);text-decoration:line-through}
+.wt-actions{display:flex;flex-wrap:wrap;gap:6px;padding-left:4px}
+.wt-actions .add{margin:6px 0 0;padding:4px 10px;font-size:12.5px}
+.wtask.done .wt-name .f{color:var(--muted);text-decoration:line-through}
+
+/* buttons */
+button{font:inherit;cursor:pointer}
+.x{border:0;background:transparent;color:var(--muted);border-radius:7px;min-width:32px;height:32px;padding:0 6px;font-size:17px;line-height:1;margin-top:2px;white-space:nowrap}
+.x:hover{background:var(--bg);color:var(--fg)}
+.x.armed{font-size:12px;font-weight:600;color:var(--decide);background:var(--decide-soft)}
+.add{border:1px dashed var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:7px 12px;font-size:13.5px;font-weight:500;margin:10px 0 0}
+.add:hover{color:var(--fg);border-color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;padding:8px 14px;font-size:14px;font-weight:500}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#0e1117}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0e1117}}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.close-panel{margin-top:14px;border:1px solid var(--accent);border-radius:12px;padding:16px;background:var(--accent-soft)}
+.close-panel h3{font-family:var(--display);margin:0 0 4px;font-size:18px}
+.close-panel p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.close-panel .row{grid-template-columns:minmax(0,1fr) 160px;border-color:color-mix(in srgb,var(--accent) 20%,transparent)}
+.close-panel .tname{padding:7px 9px}
+.close-panel .f:not(:focus){background:var(--surface)}
+
+.empty{padding:16px 9px;color:var(--muted)}
+.past{margin-top:16px}
+.past details{border-top:1px solid var(--line);padding:8px 6px}
+.past summary{cursor:pointer;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.past summary span{color:var(--muted);font-weight:400}
+.past .body{font-size:14px;color:var(--muted);white-space:pre-wrap;padding:6px 0 2px}
+.foot .btns{margin-top:10px}
+.imp{cursor:pointer;display:inline-flex;align-items:center}
+.foot{padding-block:40px 48px;color:var(--muted);font-size:13px}
+
+@media (max-width:760px){
+  .row.head{display:none}
+  .hz .row.head{display:grid}
+  .hz .row.head>div:first-child,.hz .row.head>div:last-child{display:none}
+  .hz .row.head .hcell{grid-column:1 / -1}
+  .hz{min-width:0}
+  .row{grid-template-columns:1fr 1fr !important;padding:10px 0}
+  .row>.cell{grid-column:1 / -1}
+  .row>.cell.half{grid-column:auto}
+  .row>.cell.act{grid-column:auto;justify-self:end}
+  .cell[data-label]::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:600;color:var(--muted);padding:2px 9px 0}
+  .hz .area .f{font-size:16px}
+  .ph .letter{grid-column:auto !important}
+  .cb{justify-content:flex-start !important;padding-left:9px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Views">
+      <a href="#week" data-tab="week" role="tab">Week</a>
+      <a href="#plan" data-tab="plan" role="tab">Plan</a>
+      <a href="#admin" data-tab="admin" role="tab">Admin</a>
+      <a href="#all" data-tab="all" role="tab">All</a>
+    </div>
+    <button class="btn sm refresh" data-act="refresh" aria-label="Refresh the whole page">↻ Refresh</button>
+    <span id="save" class="save" data-s="saved" role="status" aria-live="polite">Loading</span>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div id="slim" class="slim" data-view="week admin"></div>
+  <div id="hero" class="hero" data-view="plan"></div>
+  <section id="big-picture" data-view="plan"><div id="horizons"></div></section>
+  <section id="phases" data-view="plan"><div id="phase-map"></div></section>
+  <section id="now" data-view="plan"><div id="current"></div></section>
+  <section id="this-week" data-view="week"><div id="week-body"></div></section>
+  <section id="today" data-view="week"><div id="day"></div></section>
+  <section id="loops" data-view="admin"><div id="loop-list"></div></section>
+  <section id="parking" data-view="admin"><div id="park-list"></div></section>
+  <section id="notes" data-view="admin"><div id="scratch"></div></section>
+  <div class="foot">
+    <p>Edits save automatically. Opened as a claude.ai artifact, the plan saves into the page itself and follows you across devices. Opened anywhere else, it saves in this browser only, so export a backup now and then.</p>
+    <div class="btns"><button class="btn sm" data-act="export">Export backup</button><label class="btn sm imp">Import backup<input type="file" id="import-file" accept="application/json,.json" hidden></label></div>
+  </div>
+</main>
+
+<script>
+const SEED = {"version": 1, "updatedAt": 0, "northStar": "", "subtitle": "", "stripTitle": "A glance ahead", "horizons": [{"id": "h1", "label": "1 year"}, {"id": "h3", "label": "3 years"}, {"id": "h5", "label": "5 years"}], "areas": [{"id": "career", "name": "Career", "notes": "", "h1": "", "h3": "", "h5": ""}, {"id": "education", "name": "Education", "notes": "", "h1": "", "h3": "", "h5": ""}, {"id": "finance", "name": "Finance", "notes": "", "h1": "", "h3": "", "h5": ""}, {"id": "business", "name": "Business", "notes": "", "h1": "", "h3": "", "h5": ""}, {"id": "relationships", "name": "Relationships", "notes": "", "h1": "", "h3": "", "h5": ""}, {"id": "health", "name": "Health", "notes": "", "h1": "", "h3": "", "h5": ""}], "phases": [{"id": "c1", "name": "Chapter 1", "start": "", "end": "", "approx": false, "status": "Current", "goal": "", "learning": "", "tasks": []}, {"id": "c2", "name": "Chapter 2", "start": "", "end": "", "approx": true, "status": "Next", "goal": "", "learning": "", "tasks": []}], "weeks": [], "loops": [], "loopArchive": [], "parking": [], "dailyArchive": [], "scratch": ""};
+const LS_KEY = 'lifeplan-template.v1';
+const KINDS = ['Project','Habit','Commitment'];
+const PRIORITIES = ['Push','Maintain','Up next'];
+const UPNEXT = t => t.priority === 'Up next';
+const STATUSES = ['Done','Current','Next','Outline'];
+const RESULTS = ['Done','Carry over','Drop'];
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const $ = s => document.querySelector(s);
+
+let state = null, api = null, dirty = false, timer = null, inflight = false, again = false, closing = false, localNewer = false, retried = false, archLimit = 14, viewWeek = null;
+const openSet = new Set();
+let undoSnap = null;
+function setCurrent(ci){
+  state.phases.forEach((p, i) => { if (i !== ci && p.status === 'Current') p.status = i < ci ? 'Done' : 'Next'; });
+  state.phases[ci].status = 'Current';
+  let seen = false;
+  state.phases.forEach((p, i) => { if (i > ci && p.status === 'Next') { if (seen) p.status = 'Outline'; seen = true; } });
+}
+
+function uid(){ return Math.random().toString(36).slice(2, 9); }
+function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function iso(t){ return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
+function parse(d){ const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd); }
+function fmt(d){ if (!d) return '—'; const t = parse(d); return MONTHS[t.getMonth()] + ' ' + t.getDate() + (t.getFullYear() !== new Date().getFullYear() ? ' ' + t.getFullYear() : ''); }
+function dayLabel(d){ const t = parse(d); return DAYS[t.getDay()] + ', ' + fmt(d); }
+function weekOf(d){ const t = parse(d); t.setDate(t.getDate() - (t.getDay() + 6) % 7); return iso(t); }
+function weekStart(){ return weekOf(iso(new Date())); }
+function addDays(d, n){ const t = parse(d); t.setDate(t.getDate() + n); return iso(t); }
+function daysUntil(d){ const t = new Date(); t.setHours(0,0,0,0); return Math.round((parse(d) - t) / 864e5); }
+function undecided(v){ const s = String(v ?? '').replace(/^\s*(•|-|\d+\.)\s*/gm, '').trim(); return s === '' || s.includes('?'); }
+function letter(i){ return String.fromCharCode(65 + i); }
+function curIndex(){ return state.phases.findIndex(p => p.status === 'Current'); }
+function opts(list, val){ return list.map(o => `<option${o === val ? ' selected' : ''}>${esc(o)}</option>`).join(''); }
+function servesList(){ return [...new Set(['—', 'Logistics', ...state.areas.map(a => a.name).filter(Boolean)])]; }
+function perWeek(t){ const n = parseInt(t.perWeek, 10); return t.kind === 'Habit' && n > 0 ? n : 0; }
+function priClass(t){ return t.priority === 'Push' ? 'pri-push' : UPNEXT(t) ? 'pri-next' : 'pri-maint'; }
+function tags(t){ return `<span class="tag${t.priority === 'Push' ? ' t1' : UPNEXT(t) ? ' nx' : ' mt'}">${esc(t.priority)}</span> <span class="tag k">${esc(t.kind)}${perWeek(t) ? ' · ' + perWeek(t) + '/wk' : ''}</span>`; }
+function del(act, i, label){ return `<div class="cell act"><button class="x" data-act="${act}" data-i="${i}" aria-label="${esc(label)}">×</button></div>`; }
+function autoGrow(el){ if (!el.offsetParent && el.getClientRects().length === 0) { el.dataset.grow = '1'; return; } el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; delete el.dataset.grow; }
+function regrow(){ document.querySelectorAll('textarea.f').forEach(t => { if (t.getClientRects().length) autoGrow(t); }); }
+window.addEventListener('resize', () => { clearTimeout(window.__rg); window.__rg = setTimeout(regrow, 150); });
+try { document.fonts && document.fonts.ready.then(() => regrow()); } catch (e) {}
+function ta(path, val, ph, label, extra, id){ return `<textarea class="f${extra ? ' ' + extra : ''}"${id ? ` id="${id}"` : ''} rows="1" data-path="${path}" aria-label="${esc(label)}" placeholder="${esc(ph)}">${esc(val)}</textarea>`; }
+function dateF(path, val, label, id){ return `<label class="dpick f"><span class="${val ? '' : 'ph'}">${val ? fmtFull(val) : 'Set date'}</span><input type="date"${id ? ` id="${id}"` : ''} data-path="${path}" value="${esc(val || '')}" aria-label="${esc(label)}"></label>`; }
+function fmtFull(d){ const t = parse(d); return MONTHS[t.getMonth()] + ' ' + t.getDate() + ', ' + t.getFullYear(); }
+function inp(path, val, ph, label){ return `<input class="f" data-path="${path}" value="${esc(val)}" aria-label="${esc(label)}" placeholder="${esc(ph)}">`; }
+function moreBtn(key, label){ const on = openSet.has(key); return `<button class="more${on ? ' on' : ''}" data-act="toggle" data-key="${key}" aria-expanded="${on}">${on ? '▾' : '▸'} ${esc(label)}</button>`; }
+function noteLabel(x){ return x && String(x).trim() ? 'Notes' : 'Add notes'; }
+function taskLabel(t){
+  if (t.kind === 'Project') { const s = t.steps || []; return s.length ? `Details · ${s.filter(x => x.done).length}/${s.length} steps` : 'Details and steps'; }
+  return noteLabel(t.notes);
+}
+
+/* ---------- migration ---------- */
+const KNOWN = {};
+function migrateTask(t){
+  if (!t.id) t.id = uid();
+  if (!t.kind || !t.priority) {
+    const k = KNOWN[String(t.text || '').trim().toLowerCase()];
+    const ty = t.type || '';
+    t.kind = k ? k[0] : ty === 'Floor' ? 'Habit' : (ty === 'Obligation' || ty === 'Light') ? 'Commitment' : 'Project';
+    t.priority = ty === 'Tier 1' ? 'Push' : (k && !ty ? k[1] : 'Maintain');
+    if (t.kind === 'Habit' && !t.perWeek) { const m = String(t.target || '').match(/^(\d+)\s*(×|x|\s)/); t.perWeek = k ? (k[2] ? String(k[2]) : '') : (m ? m[1] : ''); }
+    delete t.type;
+  }
+  if (!Array.isArray(t.steps)) t.steps = [];
+  if (t.notes == null) t.notes = '';
+  if (t.perWeek == null) t.perWeek = '';
+}
+function migrate(){
+  ['areas','phases','weeks','loops','parking','dailyArchive','loopArchive'].forEach(k => { if (!Array.isArray(state[k])) state[k] = []; });
+  if (state.stripTitle == null) state.stripTitle = 'A glance ahead';
+  if (state.subtitle == null) state.subtitle = '';
+  if (!state.daily || !state.daily.date || !Array.isArray(state.daily.tasks)) state.daily = {date: iso(new Date()), tasks: []};
+  if (!Array.isArray(state.horizons) || !state.horizons.length) state.horizons = [{id: 'h1', label: '1 year'}, {id: 'h3', label: '3 years'}, {id: 'h5', label: '5 years'}];
+  state.areas.forEach(a => { if (!a.id) a.id = uid(); if (a.notes == null) a.notes = ''; });
+  state.loops.forEach(l => { if (!l.id) l.id = uid(); if (l.notes == null) l.notes = ''; if (!Array.isArray(l.steps)) l.steps = []; });
+  state.phases.forEach(p => { if (!Array.isArray(p.tasks)) p.tasks = []; p.tasks.forEach(migrateTask); });
+  const curs = state.phases.map((p, i) => p.status === 'Current' ? i : -1).filter(i => i >= 0);
+  if (curs.length > 1) { setCurrent(curs[0]); delete state.phases[curs[0]].closedOn; }
+  state.weeks.forEach(w => {
+    if (!w.marks) w.marks = {};
+    Object.keys(w.marks).forEach(k => { const v = w.marks[k];
+      if (typeof v === 'boolean') w.marks[k] = {kept: v};
+      else if (typeof v === 'string') w.marks[k] = {note: v};
+      else if (!v || typeof v !== 'object') w.marks[k] = {};
+    });
+  });
+}
+
+/* ---------- rendering ---------- */
+function heroHTML(){
+  return `<h1>Life Plan</h1>
+  ${ta('subtitle', state.subtitle, 'Your name, and the years this plan covers', 'Subtitle', 'sub-f', 'subtitle')}
+  <label class="ns-label" for="ns">North star · where you want to be in five years</label>
+  ${ta('northStar', state.northStar, 'Write one sentence: who and where you want to be in five years.', 'North star', 'ns', 'ns')}
+  <div class="stats" id="stats">${statsHTML()}</div>
+  ${ta('stripTitle', state.stripTitle, 'Title for the chapter overview', 'Chapter overview title', 'strip-title', 'strip-title')}
+  <div class="strip-wrap"><div class="strip" style="--n:${state.phases.length}">
+    ${state.phases.map((p, i) => `<div class="seg s-${p.status.toLowerCase()}">
+      <div class="k">${letter(i)} · ${esc(p.name)}</div>
+      <div class="d">${p.approx ? '~' : ''}${fmt(p.start)} – ${fmt(p.end)}</div>
+      <div class="g">${esc(p.goal)}</div>
+      <div class="st">${p.status === 'Current' ? daysLeftText(p) : esc(p.status)}</div>
+    </div>`).join('')}
+  </div></div>`;
+}
+function daysLeftText(p){ if (!p.end) return 'Now'; const n = daysUntil(p.end); return n > 1 ? `Now · ${n} days left` : n === 1 ? 'Now · 1 day left' : n === 0 ? 'Now · ends today' : `Now · ${-n} days past end`; }
+function statsHTML(){
+  const ci = curIndex(), cur = state.phases[ci];
+  let open = 0; state.areas.forEach(a => state.horizons.forEach(h => { if (a[h.id] !== '—' && undecided(a[h.id])) open++; }));
+  const loops = state.loops.filter(l => !l.done).length;
+  return (cur ? `<span class="chip now">${letter(ci)} · ${esc(cur.name)}: ${daysLeftText(cur).replace('Now · ', '')}</span>` : '<span class="chip">No current chapter</span>')
+    + `<span class="chip${open ? ' dec' : ''}">${open} long-term goal${open === 1 ? '' : 's'} undecided</span>`
+    + `<span class="chip">${loops} logistics item${loops === 1 ? '' : 's'} open</span>`
+    + (state.daily.date === iso(new Date()) && state.daily.tasks.length ? `<span class="chip">Today: ${state.daily.tasks.filter(t => t.done).length}/${state.daily.tasks.length} done</span>` : '');
+}
+const MARK = /^(\s*)(•|-|\d+\.)\s/;
+function listify(text, kind){
+  const lines = String(text || '').split('\n');
+  const strip = l => l.replace(/^\s*(•|-|\d+\.)\s*/, '');
+  const filled = lines.filter(l => l.trim() && !/^\s*(•|-|\d+\.)\s*$/.test(l));
+  if (!filled.length) return kind === 'b' ? '• ' : '1. ';
+  const isB = lines.every(l => !l.trim() || /^\s*[•-]\s/.test(l));
+  const isN = lines.every(l => !l.trim() || /^\s*\d+\.\s/.test(l));
+  if ((kind === 'b' && isB) || (kind === 'n' && isN)) return lines.map(strip).join('\n');
+  let n = 0;
+  return lines.map(l => !l.trim() ? l : (kind === 'b' ? '• ' : (++n) + '. ') + strip(l)).join('\n');
+}
+function renumber(text){
+  let n = 0;
+  return text.split('\n').map(l => { const m = l.match(/^(\s*)\d+\.\s(.*)$/); if (m) return m[1] + (++n) + '. ' + m[2]; if (l.trim()) n = 0; return l; }).join('\n');
+}
+function getVal(path){ return path.split('.').reduce((o, k) => (o == null ? o : o[k]), state); }
+function listTools(path){ return `<div class="lt"><button type="button" data-act="list" data-kind="b" data-path-l="${path}" aria-label="Bulleted list" title="Bulleted list">•</button><button type="button" data-act="list" data-kind="n" data-path-l="${path}" aria-label="Numbered list" title="Numbered list">1.</button></div>`; }
+function horizonsHTML(){
+  const hs = state.horizons, n = hs.length;
+  return `<div class="sec-head"><h2>Big picture</h2><p>Your horizons, nearest on the left. Rename, reorder, add or remove them in the header. Dashed amber cells are goals you haven't decided yet.</p></div>
+  <div class="hz-scroll"><div class="card hz" style="--cols:${n}">
+    <div class="row head"><div>Area</div>${hs.map((h, k) => `<div class="hcell">
+      <input class="f hlabel" data-path="horizons.${k}.label" value="${esc(h.label)}" placeholder="Horizon name" aria-label="Horizon name">
+      <div class="hbtns">${k > 0 ? `<button class="x sm" data-act="h-left" data-i="${k}" aria-label="Move ${esc(h.label)} left">‹</button>` : ''}${k < n - 1 ? `<button class="x sm" data-act="h-right" data-i="${k}" aria-label="Move ${esc(h.label)} right">›</button>` : ''}<button class="x sm" data-act="del-horizon" data-i="${k}" aria-label="Remove horizon ${esc(h.label)}">×</button></div>
+    </div>`).join('')}<div></div></div>
+    ${state.areas.map((a, i) => { const key = 'a:' + a.id; return `<div class="row">
+      <div class="cell area">${inp(`areas.${i}.name`, a.name, 'Area', 'Area name')}<div class="tline">${moreBtn(key, noteLabel(a.notes))}<span class="mv">${i > 0 ? `<button class="x sm" data-act="area-move" data-dir="-1" data-i="${i}" aria-label="Move ${esc(a.name)} up" title="Move up">↑</button>` : ''}${i < state.areas.length - 1 ? `<button class="x sm" data-act="area-move" data-dir="1" data-i="${i}" aria-label="Move ${esc(a.name)} down" title="Move down">↓</button>` : ''}</span></div></div>
+      ${hs.map(h => `<div class="cell${a[h.id] !== '—' && undecided(a[h.id]) ? ' decide' : ''}" data-label="${esc(h.label)}">${listTools(`areas.${i}.${h.id}`)}${ta(`areas.${i}.${h.id}`, a[h.id] || '', 'Undecided: your call', `${a.name} — ${h.label}`)}</div>`).join('')}
+      ${del('del-area', i, 'Remove area ' + a.name)}
+      ${openSet.has(key) ? `<div class="detail"><label class="lbl" for="an-${a.id}">Why it matters, what success looks like</label>${ta(`areas.${i}.notes`, a.notes, 'Notes for this area', 'Area notes', '', 'an-' + a.id)}</div>` : ''}
+    </div>`; }).join('')}
+  </div></div>
+  <div class="btns" style="margin-top:0"><button class="add" data-act="add-area">+ Add area</button><button class="add" data-act="add-horizon">+ Add horizon</button></div>`;
+}
+function phasesHTML(){
+  return `<div class="sec-head"><h2>Chapters</h2><p>Your year in chapters. Only the current one is planned in detail; later dates marked ~ are estimates.</p></div>
+  <div class="card ph">
+    <div class="row head"><div></div><div>Chapter</div><div>Starts</div><div>Ends</div><div>Done means</div><div>Status</div><div></div></div>
+    ${state.phases.map((p, i) => `<div class="row">
+      <div class="letter">${letter(i)}</div>
+      <div class="cell" data-label="Chapter">${inp(`phases.${i}.name`, p.name, 'Chapter name', 'Chapter name')}</div>
+      <div class="cell half" data-label="Starts">${dateF(`phases.${i}.start`, p.start, 'Start date')}</div>
+      <div class="cell half" data-label="Ends">${dateF(`phases.${i}.end`, p.end, 'End date')}</div>
+      <div class="cell" data-label="Done means">${ta(`phases.${i}.goal`, p.goal, 'What finished looks like', 'Done means')}</div>
+      <div class="cell half" data-label="Status"><select class="f" data-path="phases.${i}.status" data-rerender="1" aria-label="Status">${opts(STATUSES, p.status)}</select></div>
+      ${p.status === 'Current' ? '<div class="cell act"></div>' : del('del-phase', i, 'Remove chapter ' + p.name)}
+    </div>`).join('')}
+  </div>
+  <button class="add" data-act="add-phase">+ Add chapter</button>`;
+}
+function taskTable(ci, tasks, sv, isNext){
+  return `<div class="card tk">
+    <div class="row head"><div>Task</div><div>Kind</div><div>Priority</div><div>Serves</div><div>Target</div><div></div></div>
+    ${tasks.length ? tasks.map((t, j) => { const key = 't:' + t.id, base = `phases.${ci}.tasks.${j}`; return `<div class="row ${priClass(t)}">
+      <div class="cell" data-label="Task">${inp(base + '.text', t.text, 'Task', 'Task')}<div class="tline">${moreBtn(key, taskLabel(t))}<span class="mv">${j > 0 ? `<button class="x sm" data-act="task-up" data-i="${j}" data-ci="${ci}" aria-label="Move ${esc(t.text)} up" title="Move up">↑</button>` : ''}${j < tasks.length - 1 ? `<button class="x sm" data-act="task-down" data-i="${j}" data-ci="${ci}" aria-label="Move ${esc(t.text)} down" title="Move down">↓</button>` : ''}</span></div></div>
+      <div class="cell half" data-label="Kind"><select class="f" data-path="${base}.kind" data-rerender="1" aria-label="Kind">${opts(KINDS, t.kind)}</select></div>
+      <div class="cell half" data-label="Priority"><select class="f" data-path="${base}.priority" data-rerender="1" aria-label="Priority">${opts(isNext ? PRIORITIES.filter(x => x !== 'Up next') : PRIORITIES, t.priority)}</select></div>
+      <div class="cell half" data-label="Serves"><select class="f" data-path="${base}.serves" data-rerender="1" aria-label="Serves">${opts(sv.includes(t.serves) ? sv : [...sv, t.serves], t.serves)}</select></div>
+      <div class="cell" data-label="Target"><div class="tgt">${t.kind === 'Habit' ? `<input class="f num" type="number" min="0" step="1" data-path="${base}.perWeek" value="${esc(t.perWeek)}" aria-label="Times per week" placeholder="#"><span class="pw">/wk</span>` : ''}${ta(base + '.target', t.target, t.kind === 'Project' ? 'What done looks like' : 'What counts', 'Target')}</div></div>
+      ${del('del-task', j, 'Remove task ' + t.text).replace('data-act="del-task"', `data-act="del-task" data-ci="${ci}"`)}
+      ${openSet.has(key) ? `<div class="detail">${taskDetail(ci, j, t, isNext)}</div>` : ''}
+    </div>`; }).join('') : `<p class="empty">${isNext ? 'Nothing planned yet.' : 'No tasks yet. Add at most two Push tasks, then the floors.'}</p>`}
+  </div>
+`;
+}
+function taskDetail(ci, j, t, isNext){
+  const base = `phases.${ci}.tasks.${j}`;
+  let h = `<label class="lbl" for="tn-${t.id}">Notes</label>${ta(base + '.notes', t.notes, 'Context, links, reference numbers', 'Task notes', '', 'tn-' + t.id)}`;
+  if (t.kind === 'Project') {
+    h += `<div class="lbl">Steps</div><div class="steps">${t.steps.map((s, k) => `<div class="step${s.done ? ' done' : ''}">
+      <input type="checkbox" data-path="${base}.steps.${k}.done"${s.done ? ' checked' : ''} aria-label="Step done">
+      <input class="f" data-path="${base}.steps.${k}.text" value="${esc(s.text)}" placeholder="Step" aria-label="Step">
+      <button class="x" data-act="del-step" data-i="${j}" data-k="${k}" data-ci="${ci}" aria-label="Remove step">×</button></div>`).join('')}</div>
+      <button class="add" data-act="add-step" data-i="${j}" data-ci="${ci}">+ Add step</button>`;
+  }
+  if (t.serves === 'Logistics' && !isNext) h += `<div class="btns"><button class="btn sm" data-act="task-to-logistics" data-i="${j}" data-confirm="Move to Logistics?">Move back to Logistics</button></div>`;
+  return h;
+}
+function currentHTML(){
+  const ci = curIndex();
+  if (ci < 0) return `<div class="sec-head"><h2>Current chapter</h2></div><div class="card"><p class="empty">No chapter is marked Current. Set one in the chapter list above.</p></div>`;
+  const p = state.phases[ci];
+  const nextI = state.phases.findIndex((q, k) => k > ci && q.status !== 'Done');
+  const next = state.phases[nextI];
+  const sv = servesList();
+  const push = p.tasks.filter(t => t.priority === 'Push').length;
+  let html = `<div class="sec-head"><h2>Now · ${letter(ci)} · ${esc(p.name)}${push > 2 ? ` <span class="push-note" title="A chapter focuses at most 2 Push tasks">${push} on Push</span>` : ''}</h2><p>${fmt(p.start)} – ${fmt(p.end)} · ${daysLeftText(p).replace('Now · ', '')}. <span class="key push">Push</span> gets protected time; <span class="key maint">Maintain</span> keeps a floor; <span class="key next">Up next</span> starts in the next chapter. Every task names the area it serves.</p></div>
+  ${undoSnap ? `<div class="warn">Previous chapter closed. <button class="btn sm" data-act="undo-close">Undo close</button></div>` : ''}
+  ${taskTable(ci, p.tasks, sv, false)}
+  <button class="add" data-act="add-task">+ Add task</button>`;
+  if (next) {
+    const nOpen = openSet.has('next-ch'), coming = p.tasks.filter(UPNEXT);
+    html += `<div class="next-ch"><button class="more nx-toggle${nOpen ? ' on' : ''}" data-act="toggle" data-key="next-ch" aria-expanded="${nOpen}">${nOpen ? '▾' : '▸'} View next chapter: ${letter(nextI)} · ${esc(next.name)} <span>· ${next.tasks.length} planned${coming.length ? `, ${coming.length} coming from this chapter` : ''}</span></button>
+    ${nOpen ? `<div class="next-body">
+      <p class="pw" style="padding:0 0 8px">${next.start ? fmt(next.start) + ' – ' + fmt(next.end) + '. ' : ''}${esc(next.goal || '')}</p>
+      ${coming.length ? `<div class="coming"><b>Coming from ${letter(ci)} · ${esc(p.name)}:</b> ${coming.map(t => esc(t.text) || 'Untitled').join(' · ')}</div>` : ''}
+      ${taskTable(nextI, next.tasks, sv, true)}
+      <button class="add" data-act="add-task" data-ci="${nextI}">+ Add task to ${letter(nextI)} · ${esc(next.name)}</button>
+    </div>` : ''}</div>`;
+  }
+  if (!closing) {
+    html += `<div class="btns"><button class="btn" data-act="open-close">Close this chapter${next ? ' and start ' + letter(nextI) + ' · ' + esc(next.name) : ''}</button></div>`;
+  } else {
+    html += `<div class="close-panel">
+      <h3>Close ${letter(ci)} · ${esc(p.name)}</h3>
+      <p>Score each task. Anything you carry over moves into ${next ? letter(nextI) + ' · ' + esc(next.name) : 'the next chapter you add'}, with its notes and open steps. The horizons above don't change.</p>
+      ${p.tasks.map((t, j) => `<div class="row"><div class="tname">${esc(t.text) || 'Untitled task'} ${tags(t)}</div>
+        <div>${UPNEXT(t) ? `<span class="pw" style="padding:7px 9px;display:block">Starts in ${next ? letter(nextI) + ' · ' + esc(next.name) : 'the next chapter'}</span>` : `<select class="f" data-path="phases.${ci}.tasks.${j}.result" aria-label="Result for ${esc(t.text)}"><option value=""${t.result ? '' : ' selected'}>Choose result</option>${opts(RESULTS, t.result)}</select>`}</div></div>`).join('')}
+      <label class="lbl" for="learn">One line of learning for the next chapter</label>
+      ${ta(`phases.${ci}.learning`, p.learning, 'What will you do differently?', 'Learning', '', 'learn')}
+      <div class="btns"><button class="btn primary" data-act="confirm-close">${next ? 'Close and start ' + letter(nextI) + ' · ' + esc(next.name) : 'Close chapter'}</button><button class="btn" data-act="cancel-close">Cancel</button></div>
+    </div>`;
+  }
+  return html;
+}
+function phaseForWeek(ws){
+  const we = addDays(ws, 6);
+  const c = state.phases.map((p, i) => ({p, i})).filter(({p}) => p.start && p.end && p.start <= we && p.end >= ws);
+  const cur = c.find(x => x.p.status === 'Current');
+  if (cur) return cur;
+  if (c.length) return c[c.length - 1];
+  const ci = curIndex(); return ci >= 0 ? {p: state.phases[ci], i: ci} : null;
+}
+function weekScore(w){
+  const ph = phaseForWeek(w.start); let met = 0, total = 0;
+  if (ph) ph.p.tasks.forEach(t => { if (UPNEXT(t)) return; const m = (w.marks || {})[t.id] || {}; if (m.skip) return; total++; if (isDoneW(m)) met++; });
+  (w.extra || []).forEach(x => { if (!String(x.text || '').trim()) return; total++; if (x.done) met++; });
+  return {met, total};
+}
+function hasContent(w){ return !!(w.next || w.avoided || (w.extra || []).length || Object.values(w.marks || {}).some(m => m && ((m.count !== '' && m.count != null) || m.kept || m.done || m.note || m.target || (m.subs || []).length))); }
+function getArr(path){
+  const ks = path.split('.'); let o = state;
+  for (let k = 0; k < ks.length - 1; k++) { if (o[ks[k]] == null || typeof o[ks[k]] !== 'object') o[ks[k]] = {}; o = o[ks[k]]; }
+  const last = ks[ks.length - 1]; if (!Array.isArray(o[last])) o[last] = []; return o[last];
+}
+let tickTimer = null;
+function afterTick(){ clearTimeout(tickTimer); tickTimer = setTimeout(() => { const a = document.activeElement; if (a && a.type === 'checkbox') a.blur(); const y = window.scrollY; render(); window.scrollTo(0, y); }, 350); }
+function doneLast(list, isDone){ return list.map((x, k) => [x, k]).sort((a, b) => (isDone(a[0]) ? 1 : 0) - (isDone(b[0]) ? 1 : 0) || a[1] - b[1]); }
+function subsHTML(base, subs, t, ph){
+  return `<div class="subs">${doneLast(subs || [], s => s.done).map(([s, k]) => {
+    let also = '';
+    if (s.stepId && t && ph) { const j = ph.p.tasks.indexOf(t), si = (t.steps || []).findIndex(x => x.id === s.stepId); if (j >= 0 && si >= 0) also = ` data-also="phases.${ph.i}.tasks.${j}.steps.${si}.done"`; }
+    return `<div class="sub${s.done ? ' done' : ''}"><input type="checkbox" data-path="${base}.${k}.done"${also}${s.done ? ' checked' : ''} aria-label="Subtask done"><input class="f" data-path="${base}.${k}.text" value="${esc(s.text)}" placeholder="Subtask" aria-label="Subtask"><button class="x" data-act="del-sub" data-base="${base}" data-k="${k}" aria-label="Remove subtask">×</button></div>`;
+  }).join('')}</div>`;
+}
+function trackCtl(t, m, base){
+  if (t.kind === 'Habit' && perWeek(t)) {
+    const n = perWeek(t), met = Number(m.count) >= n;
+    return `<div class="cnt"><input class="f num" type="number" min="0" step="1" data-path="${base}.count" value="${esc(m.count ?? '')}" aria-label="${esc(t.text)} this week" placeholder="0"><span class="pw">of ${n}</span>${met ? '<span class="ok">On target</span>' : ''}</div>`;
+  }
+  if (t.kind === 'Project') { const s = t.steps || []; return s.length ? `<span class="pw" style="padding:0">${s.filter(x => x.done).length}/${s.length} steps done</span>` : ''; }
+  return '';
+}
+function isDoneW(m){ return m.done != null ? !!m.done : !!m.kept; }
+function carryInto(w){
+  w.carryChecked = true;
+  const prev = state.weeks.filter(x => x.start < w.start && hasContent(x)).sort((a, b) => b.start.localeCompare(a.start))[0];
+  if (!prev) return;
+  const open = subs => (subs || []).filter(s => !s.done && String(s.text || '').trim()).map(s => Object.assign({}, s, {id: uid(), done: false}));
+  Object.entries(prev.marks || {}).forEach(([id, m]) => {
+    if (!m) return;
+    const n = {};
+    if (m.target && String(m.target).trim()) n.target = m.target;
+    const sb = open(m.subs); if (sb.length) n.subs = sb;
+    if (Object.keys(n).length) w.marks[id] = n;
+  });
+  (prev.extra || []).filter(x => !x.done && String(x.text || '').trim()).forEach(x => w.extra.push({id: uid(), text: x.text, done: false, subs: open(x.subs)}));
+  if (hasContent(w)) { w.carriedFrom = prev.start; setTimeout(markDirty, 0); }
+}
+function weekHTML(){
+  const thisWs = weekStart(), ws = viewWeek || thisWs;
+  let w = state.weeks.find(x => x.start === ws);
+  if (!w) { w = {start: ws, marks: {}, next: '', avoided: '', extra: []}; state.weeks.push(w); }
+  if (!Array.isArray(w.extra)) w.extra = [];
+  if (ws >= thisWs && !w.carriedFrom && !w.carryChecked && !hasContent(w)) carryInto(w);
+  const wi = state.weeks.indexOf(w), ph = phaseForWeek(ws);
+  const allW = ph ? ph.p.tasks.filter(t => !UPNEXT(t)) : [];
+  const dnW = t => isDoneW(w.marks[t.id] || {});
+  const wTasks = doneLast(allW.filter(t => !(w.marks[t.id] || {}).skip), dnW).map(x => x[0]), skipped = allW.filter(t => (w.marks[t.id] || {}).skip);
+  const blocks = wTasks.length ? wTasks.map(t => {
+    const grp = wTasks.filter(x => dnW(x) === dnW(t)), k = grp.indexOf(t);
+    const m = w.marks[t.id] || {}, base = `weeks.${wi}.marks.${t.id}`;
+    const subs = m.subs || [];
+    const openSteps = t.kind === 'Project' ? (t.steps || []).filter(s => !s.done && String(s.text).trim() && !subs.some(x => x.stepId === s.id)) : [];
+    const dn = isDoneW(m);
+    return `<div class="wtask ${priClass(t)}${dn ? ' done' : ''}">
+      <div class="wt-head"><div class="wt-name grow"><input type="checkbox" data-path="${base}.done"${dn ? ' checked' : ''} aria-label="Done this week" title="Done this week">${inp(`phases.${ph.i}.tasks.${ph.p.tasks.indexOf(t)}.text`, t.text, 'Task name', 'Task name (also renames it in the chapter)')} ${tags(t)}</div><div class="wt-ctl">${trackCtl(t, m, base)}</div><span class="mv">${k > 0 ? `<button class="x sm" data-act="wmove" data-dir="-1" data-tid="${t.id}" data-ci="${ph.i}" aria-label="Move ${esc(t.text)} up" title="Move up">↑</button>` : ''}${k < grp.length - 1 ? `<button class="x sm" data-act="wmove" data-dir="1" data-tid="${t.id}" data-ci="${ph.i}" aria-label="Move ${esc(t.text)} down" title="Move down">↓</button>` : ''}</span><button class="x" data-act="week-skip" data-base="${base}" data-confirm="Skip this week?" aria-label="Skip ${esc(t.text)} this week" title="Skip this week">×</button></div>
+      <div class="wt-target">${inp(base + '.target', m.target || '', 'This week: ' + (t.target || 'what counts'), 'This week\'s target for ' + t.text)}</div>
+      ${subsHTML(base + '.subs', subs, t, ph)}
+      <div class="wt-actions"><button class="add" data-act="add-sub" data-base="${base}.subs">+ Subtask</button>${openSteps.length ? `<button class="add" data-act="add-steps" data-base="${base}.subs" data-tid="${t.id}">+ Add open steps (${openSteps.length})</button>` : ''}</div>
+    </div>`;
+  }).join('') : `<p class="empty">${allW.length ? 'Every chapter task is skipped this week.' : 'No chapter tasks cover this week.'}</p>`;
+  const skipLine = skipped.length ? `<div class="skipped">Skipped this week: ${skipped.map(t => `<button class="chipbtn" data-act="week-unskip" data-base="weeks.${wi}.marks.${t.id}" title="Bring back this week">${esc(t.text) || 'Untitled'} ↺</button>`).join('')}</div>` : '';
+  const extras = doneLast(w.extra, x => x.done).map(([x, i]) => {
+    const same = w.extra.map((y, q) => q).filter(q => !!w.extra[q].done === !!x.done), sk = same.indexOf(i);
+    const base = `weeks.${wi}.extra.${i}`;
+    return `<div class="wtask${x.done ? ' done' : ''}">
+      <div class="wt-head"><div class="wt-name grow"><input type="checkbox" data-path="${base}.done"${x.done ? ' checked' : ''} aria-label="Done">${inp(base + '.text', x.text, 'Task for this week only', 'Week task')}<span class="tag k">This week only</span></div><span class="mv">${sk > 0 ? `<button class="x sm" data-act="xmove" data-dir="-1" data-i="${i}" data-wi="${wi}" aria-label="Move up" title="Move up">↑</button>` : ''}${sk < same.length - 1 ? `<button class="x sm" data-act="xmove" data-dir="1" data-i="${i}" data-wi="${wi}" aria-label="Move down" title="Move down">↓</button>` : ''}</span><button class="x" data-act="del-wextra" data-i="${i}" data-wi="${wi}" aria-label="Remove week task">×</button></div>
+      ${subsHTML(base + '.subs', x.subs, null, null)}
+      <div class="wt-actions"><button class="add" data-act="add-sub" data-base="${base}.subs">+ Subtask</button></div>
+    </div>`;
+  }).join('');
+  const list = state.weeks.filter(x => x.start === thisWs || x.start === ws || hasContent(x)).sort((a, b) => b.start.localeCompare(a.start));
+  const chBanner = ph ? `<div class="ch-banner${ph.p.status === 'Current' ? ' cur' : ''}"><div class="ch-k">${ph.p.status === 'Current' ? 'Current chapter' : esc(ph.p.status) + ' chapter'}</div><div class="ch-row"><div class="ch-name">${letter(ph.i)} · ${esc(ph.p.name)}</div><div class="ch-dates">${ph.p.approx ? '~' : ''}${fmt(ph.p.start)} – ${fmt(ph.p.end)}${ph.p.status === 'Current' ? ' · ' + daysLeftText(ph.p).replace('Now · ', '') : ''}</div></div>${ph.p.goal ? `<div class="ch-goal"><span>Done means:</span> ${esc(ph.p.goal)}</div>` : ''}<div class="ch-pri">${ph.p.tasks.filter(t => t.priority === 'Push').map(t => `<span class="tag t1">${esc(t.text) || 'Untitled'}</span>`).join(' ')}</div></div>` : '';
+  return `${chBanner}<div class="sec-head"><h2>This week's scope</h2><p>Set this week's target and subtasks for each chapter task. At the end of the week, tick what got done and mark the week reviewed.</p></div>
+  <div class="wk-nav">
+    <button class="btn sm" data-act="week-prev" aria-label="Previous week">‹</button>
+    <span class="wk-label">${fmt(ws)} – ${fmt(addDays(ws, 6))}${ws === thisWs ? ' · this week' : ws < thisWs ? ' · past' : ' · upcoming'}</span>
+    <button class="btn sm" data-act="week-next" aria-label="Next week">›</button>
+    ${ws !== thisWs ? '<button class="btn sm" data-act="week-today">Back to this week</button>' : ''}
+  </div>
+  ${w.carriedFrom ? `<div class="hint" style="padding:0 2px 8px">Targets and unfinished subtasks carried over from the week of ${fmt(w.carriedFrom)}.</div>` : ''}
+  <div class="card wk">${blocks}${extras}</div>
+  ${skipLine}
+  <div class="btns" style="margin-top:0"><button class="add" data-act="add-wextra" data-wi="${wi}">+ Add a task for this week only</button>${ph ? `<button class="add" data-act="week-add-chapter" data-ci="${ph.i}">+ Add a task to ${letter(ph.i)} · ${esc(ph.p.name)}</button>` : ''}</div>
+  <div class="card" style="margin-top:12px">
+    <label class="lbl" for="wk-next">Notes for the week</label>
+    ${ta(`weeks.${wi}.next`, w.next, 'Anything that shapes this week: appointments, constraints, decisions', 'Week notes', '', 'wk-next')}
+  </div>
+  <div class="card review${w.reviewed ? ' is-done' : ''}" style="margin-top:12px">
+    <div class="rv-head"><div><b>Week review</b> <span class="pw" style="padding:0">· ${(() => { const sc = weekScore(w); return sc.total ? `${sc.met} of ${sc.total} done` : 'nothing scoped yet'; })()}</span></div>
+    ${w.reviewed ? `<span class="ok">Reviewed ${fmt(w.reviewed)}</span> <button class="btn sm" data-act="week-reopen">Reopen</button>` : `<button class="btn sm primary" data-act="week-reviewed" data-wi="${wi}">Mark week reviewed</button>`}</div>
+    <label class="lbl" for="wk-avoid">One honest question · what did I avoid this week, and why?</label>
+    ${ta(`weeks.${wi}.avoided`, w.avoided, 'Write it plainly', 'What did I avoid', '', 'wk-avoid')}
+  </div>
+  <div class="arch-head">All weeks</div>
+  <div class="weeks-list">${list.map(x => { const sc = weekScore(x); return `<button class="${x.start === ws ? 'cur' : ''}" data-act="view-week" data-w="${x.start}">${x.reviewed ? '✓ ' : ''}${fmt(x.start)} – ${fmt(addDays(x.start, 6))}${sc && sc.total ? ` <span>· ${sc.met}/${sc.total} done</span>` : ''}</button>`; }).join('')}</div>`;
+}
+function dayHTML(){
+  const d = state.daily, today = iso(new Date());
+  const head = d.date === today ? 'Today' : d.date === addDays(today, 1) ? 'Tomorrow' : dayLabel(d.date);
+  const ci = curIndex(), p = state.phases[ci];
+  const links = ['', ...(p ? p.tasks.filter(t => !UPNEXT(t)).map(t => t.text).filter(Boolean) : [])];
+  const done = d.tasks.filter(t => t.done).length;
+  const list = state.dailyArchive.slice(0, archLimit);
+  return `<div class="sec-head"><h2>${head}${head === 'Today' || head === 'Tomorrow' ? ' · ' + dayLabel(d.date) : ''}</h2><p>Your must-dos for one day. Link each to a chapter task so the day serves the plan. Archive the list at night to start the next one.</p></div>
+  ${d.date < today ? `<div class="warn">This list is for ${dayLabel(d.date)}. Archive it to start today's list.</div>` : ''}
+  <div class="day-date"><label for="day-date">List date</label>${dateF('daily.date', d.date, 'List date', 'day-date')}</div>
+  <div class="card dt">
+    ${d.tasks.length ? `<div class="row head"><div></div><div>Task</div><div>For chapter task</div><div></div></div>` + d.tasks.map((t, j) => `<div class="row dtask${t.done ? ' done' : ''}">
+      <div class="cb"><input type="checkbox" data-path="daily.tasks.${j}.done" aria-label="Done: ${esc(t.text)}"${t.done ? ' checked' : ''}></div>
+      <div class="cell" data-label="Task">${ta(`daily.tasks.${j}.text`, t.text, 'What has to happen', 'Task')}</div>
+      <div class="cell half" data-label="For chapter task"><select class="f" data-path="daily.tasks.${j}.for" aria-label="Linked chapter task">${(links.includes(t.for || '') ? links : [...links, t.for]).map(o => `<option value="${esc(o)}"${o === (t.for || '') ? ' selected' : ''}>${o ? esc(o) : '—'}</option>`).join('')}</select></div>
+      ${del('del-dtask', j, 'Remove ' + t.text)}
+    </div>`).join('') : '<p class="empty">Nothing on the list yet. Keep it to the few things that must happen.</p>'}
+  </div>
+  <div class="day-bar">
+    <button class="add" style="margin:0" data-act="add-dtask">+ Add task</button>
+    <button class="btn" data-act="arch-day" data-confirm="Archive ${done}/${d.tasks.length} done?">Archive day</button>
+    <label class="chk"><input type="checkbox" data-path="dailyCarry"${state.dailyCarry !== false ? ' checked' : ''}> Carry unfinished tasks to the next list</label>
+  </div>
+  <div class="arch-head">Archive</div>
+  ${list.length ? `<div class="past">${list.map(a => {
+    const n = a.tasks.filter(t => t.done).length;
+    return `<details><summary>${dayLabel(a.date)} <span>· ${n}/${a.tasks.length} done</span></summary><ul class="arch-list">${a.tasks.map(t => `<li class="${t.done ? 'ok' : ''}"><span class="mk">${t.done ? '✓' : '○'}</span><span class="tx">${esc(t.text)}${t.for ? ` <span class="for">· ${esc(t.for)}</span>` : ''}</span></li>`).join('')}</ul></details>`;
+  }).join('')}</div>${state.dailyArchive.length > archLimit ? '<button class="add" data-act="more-arch">Show older days</button>' : ''}` : '<p class="empty" style="padding-left:0">Archived days appear here.</p>'}`;
+}
+function loopLabel(l){ const st = l.steps || []; return st.length ? `Details · ${st.filter(x => x.done).length}/${st.length} steps` : (l.notes && String(l.notes).trim() ? 'Details' : 'Steps and notes'); }
+function loopRow(l, i, cur, ci, pos){ const key = 'l:' + l.id;
+  const mv = pos ? `<span class="mv">${pos.k > 0 ? `<button class="x sm" data-act="loop-move" data-dir="-1" data-i="${i}" aria-label="Move ${esc(l.item)} up" title="Move up">↑</button>` : ''}${pos.k < pos.n - 1 ? `<button class="x sm" data-act="loop-move" data-dir="1" data-i="${i}" aria-label="Move ${esc(l.item)} down" title="Move down">↓</button>` : ''}</span>` : '';
+  return `<div class="row loop${l.done ? ' done' : ''}${l.urgent && !l.done ? ' urgent' : ''}">
+      <div class="cb"><input type="checkbox" data-path="loops.${i}.done" aria-label="Done: ${esc(l.item)}"${l.done ? ' checked' : ''}></div>
+      <div class="cell" data-label="Item">${ta(`loops.${i}.item`, l.item, 'Item', 'Item')}<div class="tline">${moreBtn(key, loopLabel(l))}<span class="tl-r">${l.done ? '' : `<button class="urg-btn${l.urgent ? ' on' : ''}" data-act="loop-urgent" data-i="${i}" aria-pressed="${!!l.urgent}" title="${l.urgent ? 'Remove urgent' : 'Mark urgent'}">Urgent</button>`}${mv}</span></div>${l.done && l.doneOn ? `<span class="pw fin-d">Finished ${fmt(l.doneOn)}</span>` : ''}</div>
+      <div class="cell" data-label="Next action">${ta(`loops.${i}.next`, l.next, 'Next physical action', 'Next action')}</div>
+      <div class="cell half" data-label="Waiting on">${inp(`loops.${i}.waiting`, l.waiting, 'Nobody', 'Waiting on')}</div>
+      <div class="cell half" data-label="Deadline">${inp(`loops.${i}.deadline`, l.deadline, 'None', 'Deadline')}</div>
+      ${del('del-loop', i, 'Remove ' + l.item)}
+      ${openSet.has(key) ? `<div class="detail">
+        <div class="lbl">Steps</div>
+        ${subsHTML(`loops.${i}.steps`, l.steps || [], null, null)}
+        <div class="wt-actions"><button class="add" data-act="add-sub" data-base="loops.${i}.steps">+ Step</button></div>
+        <label class="lbl" for="ln-${l.id}">Notes · case numbers, contacts, what was said</label>${ta(`loops.${i}.notes`, l.notes, 'Notes', 'Item notes', '', 'ln-' + l.id)}
+        ${cur ? `<div class="btns"><button class="btn sm" data-act="loop-to-chapter" data-i="${i}" data-confirm="Move into ${esc(letter(ci) + ' · ' + cur.name)}?">Move to current chapter</button></div>` : ''}
+      </div>` : ''}
+    </div>`; }
+function loopsHTML(){
+  const ci = curIndex(), cur = state.phases[ci];
+  const idx = state.loops.map((l, i) => i), openL = idx.filter(i => !state.loops[i].done), doneL = idx.filter(i => state.loops[i].done).sort((x, y) => String(state.loops[y].doneOn || '').localeCompare(String(state.loops[x].doneOn || '')));
+  const showDone = openSet.has('done-loops');
+  return `<div class="sec-head"><h2>Logistics</h2><p>Admin and paperwork, out of your head. Advance one item a week; note who you're waiting on. If an item can derail the chapter, move it into the chapter.</p></div>
+  <div class="card lp">
+    <div class="row head"><div></div><div>Item</div><div>Next action</div><div>Waiting on</div><div>Deadline</div><div></div></div>
+    ${openL.length ? openL.map((i, k) => loopRow(state.loops[i], i, cur, ci, {k, n: openL.length})).join('') : '<p class="empty">Nothing open. Add the next piece of paperwork when it shows up.</p>'}
+  </div>
+  <div class="btns" style="margin-top:0"><button class="add" data-act="add-loop">+ Add item</button>${doneL.length ? `<button class="add" data-act="clear-done" title="Move finished items to the archive">Clear finished (${doneL.length})</button>` : ''}</div>
+  ${doneL.length ? `<div class="next-ch"><button class="more nx-toggle${showDone ? ' on' : ''}" data-act="toggle" data-key="done-loops" aria-expanded="${showDone}">${showDone ? '▾' : '▸'} Finished <span>· ${doneL.length}</span></button>
+  ${showDone ? `<div class="card lp fin" style="margin-top:8px">${doneL.map(i => loopRow(state.loops[i], i, null, ci)).join('')}</div>` : ''}</div>` : ''}
+  ${archiveHTML()}`;
+}
+function archiveHTML(){
+  const A = state.loopArchive; if (!A.length) return '';
+  const on = openSet.has('loop-arch');
+  return `<div class="next-ch"><button class="more nx-toggle${on ? ' on' : ''}" data-act="toggle" data-key="loop-arch" aria-expanded="${on}">${on ? '▾' : '▸'} Archive <span>· ${A.length}</span></button>
+  ${on ? `<div class="past">${A.map((a, k) => { const st = a.steps || []; return `<details><summary>${esc(a.item) || 'Untitled'} <span>· finished ${a.doneOn ? fmt(a.doneOn) : '—'}${a.archivedOn ? ' · archived ' + fmt(a.archivedOn) : ''}</span></summary>
+    <div class="body">${[a.next && 'Last next action: ' + a.next, a.waiting && 'Waiting on: ' + a.waiting, a.deadline && 'Deadline: ' + a.deadline, st.length && 'Steps: ' + st.map(x => (x.done ? '✓ ' : '○ ') + x.text).join(' · '), a.notes && 'Notes: ' + a.notes].filter(Boolean).map(esc).join('\n') || 'No details.'}</div>
+    <div class="btns" style="margin:6px 0 4px"><button class="btn sm" data-act="arch-restore" data-i="${k}">Restore to Logistics</button><button class="btn sm" data-act="arch-del" data-i="${k}" data-confirm="Delete for good?">Delete</button></div>
+  </details>`; }).join('')}</div>` : ''}</div>`;
+}
+function notesHTML(){
+  return `<div class="sec-head"><h2>Notes</h2><p>A scratchpad. Nothing here is a task or a goal until you move it somewhere.</p></div>
+  <div class="card notes">${ta('scratch', state.scratch || '', 'Scribble anything…', 'Notes', 'scratch', 'scratch')}</div>`;
+}
+function parkingHTML(){
+  return `<div class="sec-head"><h2>Parking</h2><p>Real ideas that aren't for now. Touch them only when you close a chapter.</p></div>
+  <div class="card pk">
+    ${state.parking.length ? state.parking.map((x, i) => `<div class="row"><div class="cell">${inp(`parking.${i}.text`, x.text, 'Idea', 'Parked idea')}</div>${del('del-park', i, 'Remove ' + x.text)}</div>`).join('') : '<p class="empty">Nothing parked.</p>'}
+  </div>
+  <button class="add" data-act="add-park">+ Park an idea</button>`;
+}
+const SECTIONS = [['#slim', () => slimHTML()], ['#hero', () => heroHTML()], ['#horizons', () => horizonsHTML()], ['#phase-map', () => phasesHTML()], ['#current', () => currentHTML()], ['#week-body', () => weekHTML()], ['#day', () => dayHTML()], ['#loop-list', () => loopsHTML()], ['#park-list', () => parkingHTML()], ['#scratch', () => notesHTML()]];
+function render(skip){
+  SECTIONS.forEach(([sel, fn]) => {
+    const el = $(sel); if (!el) return;
+    if (skip && el.contains(skip)) return;
+    el.innerHTML = fn();
+    el.querySelectorAll('textarea.f').forEach(autoGrow);
+  });
+}
+/* Redraw everything except the section you're typing in, never mid-click. */
+let pressing = false, pending = false;
+function softRender(){
+  if (pressing) { pending = true; return; }
+  pending = false;
+  const a = document.activeElement;
+  render(a && a !== document.body ? a : null);
+}
+document.addEventListener('pointerdown', () => { pressing = true; }, true);
+document.addEventListener('click', e => { const d = e.target.closest('.dpick input'); if (d && d.showPicker) { try { d.showPicker(); } catch (er) {} } });
+document.addEventListener('mousedown', e => { if (e.target.closest('.lt')) e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  const el = e.target;
+  if (e.key !== 'Enter' || e.shiftKey || el.tagName !== 'TEXTAREA' || !el.dataset.path) return;
+  const v = el.value, pos = el.selectionStart; if (pos !== el.selectionEnd) return;
+  const ls = v.lastIndexOf('\n', pos - 1) + 1, line = v.slice(ls, pos);
+  const m = line.match(/^(\s*)(•|-|\d+\.)\s(.*)$/); if (!m) return;
+  e.preventDefault();
+  let nv, np;
+  if (!m[3].trim()) { nv = v.slice(0, ls) + v.slice(pos); np = ls; }
+  else { const mk = /\d/.test(m[2]) ? (parseInt(m[2], 10) + 1) + '.' : m[2]; const ins = '\n' + m[1] + mk + ' '; nv = v.slice(0, pos) + ins + v.slice(pos); np = pos + ins.length; }
+  el.value = nv; el.selectionStart = el.selectionEnd = np;
+  el.dispatchEvent(new Event('input', {bubbles: true}));
+});
+document.addEventListener('pointerup', () => { setTimeout(() => { pressing = false; if (pending) softRender(); }, 0); }, true);
+document.addEventListener('pointercancel', () => { pressing = false; }, true);
+function updateStats(){ const h = statsHTML(); ['#stats', '#slim-stats'].forEach(q => { const s = $(q); if (s) s.innerHTML = h; }); }
+function slimHTML(){
+  return `<div class="slim-in"><div class="slim-title">${esc(state.title || 'Life Plan')}</div><div class="stats" id="slim-stats">${statsHTML()}</div></div>`;
+}
+const VIEWS = ['week', 'plan', 'admin', 'all'];
+let view = 'week';
+function applyView(scrollTarget){
+  document.querySelectorAll('[data-view]').forEach(el => { const vs = el.dataset.view.split(' '); el.hidden = view === 'all' ? el.id === 'slim' : !vs.includes(view); });
+  regrow();
+  document.querySelectorAll('[data-tab]').forEach(a => { const on = a.dataset.tab === view; a.classList.toggle('on', on); a.setAttribute('aria-selected', on); });
+  try { localStorage.setItem('lifeplan-template.view', view); } catch (e) {}
+  if (scrollTarget) scrollTarget.scrollIntoView({block: 'start'}); else window.scrollTo(0, 0);
+}
+let quiet = false;
+function setHash(v){ if (location.hash !== '#' + v) { quiet = true; location.hash = v; } }
+function route(){
+  if (quiet) { quiet = false; return; }
+  const h = (location.hash || '').slice(1);
+  if (VIEWS.includes(h)) { view = h; applyView(); return; }
+  const sec = h && document.getElementById(h) && document.getElementById(h).closest('[data-view]');
+  if (sec) { view = sec.dataset.view.split(' ')[0]; applyView(document.getElementById(h)); return; }
+  let saved = null; try { saved = localStorage.getItem('lifeplan-template.view'); } catch (e) {}
+  view = VIEWS.includes(saved) ? saved : 'week'; applyView();
+}
+function goTo(id){ const el = document.getElementById(id), sec = el && el.closest('[data-view]'); if (!sec) return; if (view !== 'all') view = sec.dataset.view.split(' ')[0]; setHash(view); applyView(el); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-tab]'); if (!a) return; e.preventDefault(); view = a.dataset.tab; setHash(view); applyView(); });
+window.addEventListener('hashchange', route);
+document.addEventListener('change', e => {
+  if (e.target.id !== 'import-file' || !e.target.files || !e.target.files[0]) return;
+  const r = new FileReader();
+  r.onload = () => { try { const d = JSON.parse(r.result); if (!d || !Array.isArray(d.areas) || !Array.isArray(d.phases)) throw 0; state = d; migrate(); markDirty(); render(); route(); } catch (er) { const s = $('#save'); if (s) s.textContent = 'That file is not a Life Plan backup'; } e.target.value = ''; };
+  r.readAsText(e.target.files[0]);
+});
+
+/* ---------- editing ---------- */
+function setPath(path, val){
+  const ks = path.split('.'); let o = state;
+  for (let k = 0; k < ks.length - 1; k++) { if (o[ks[k]] == null || typeof o[ks[k]] !== 'object') o[ks[k]] = {}; o = o[ks[k]]; }
+  o[ks[ks.length - 1]] = val;
+}
+document.addEventListener('input', e => {
+  const el = e.target, p = el.dataset && el.dataset.path;
+  if (!p || el.type === 'checkbox' || el.tagName === 'SELECT' || el.type === 'date') return;
+  setPath(p, el.value);
+  if (el.tagName === 'TEXTAREA') autoGrow(el);
+  const cell = el.closest('.cell');
+  if (cell && cell.closest('.hz') && cell.dataset.label) cell.classList.toggle('decide', el.value.trim() !== '—' && undecided(el.value));
+  updateStats(); markDirty();
+});
+document.addEventListener('change', e => {
+  const el = e.target, p = el.dataset && el.dataset.path;
+  if (!p) return;
+  if (el.tagName === 'TEXTAREA' && /^\s*\d+\.\s/m.test(el.value)) { const r = renumber(el.value); if (r !== el.value) { el.value = r; setPath(p, r); markDirty(); } }
+  if (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && (!el.type || el.type === 'text'))) { setTimeout(softRender, 0); return; }
+  if (el.type === 'checkbox') {
+    setPath(p, el.checked);
+    if (el.dataset.also) setPath(el.dataset.also, el.checked);
+    const row = el.closest('.loop, .dtask, .step, .sub, .wtask'); if (row) row.classList.toggle('done', el.checked);
+    if (/^weeks\.\d+\.(marks\.[^.]+|extra\.\d+)(\.subs\.\d+)?\.done$/.test(p)) afterTick();
+    { const lm = p.match(/^loops\.(\d+)\.done$/); if (lm) { const l = state.loops[Number(lm[1])]; if (l) { if (el.checked) l.doneOn = iso(new Date()); else delete l.doneOn; } afterTick(); } }
+    updateStats(); markDirty(); return;
+  }
+  if (el.type === 'number') { render(); return; }
+  if (el.tagName === 'SELECT' || el.type === 'date') {
+    setPath(p, el.value);
+    const sm = p.match(/^phases\.(\d+)\.status$/);
+    if (sm && el.value === 'Current') setCurrent(Number(sm[1]));
+    markDirty();
+    if (el.dataset.rerender || el.type === 'date') render(); else updateStats();
+  }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const act = b.dataset.act, i = Number(b.dataset.i), k2 = Number(b.dataset.k), secId = b.closest('section') ? b.closest('section').id : '';
+  if (((act.startsWith('del-') && act !== 'del-sub' && act !== 'del-step') || b.dataset.confirm) && b.dataset.armed !== '1') {
+    const orig = b.textContent;
+    b.dataset.armed = '1'; b.textContent = b.dataset.confirm || 'Remove?'; b.classList.add('armed');
+    setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = orig; b.classList.remove('armed'); } }, 3000);
+    return;
+  }
+  const ci = curIndex();
+  const pi = b.dataset.ci != null && b.dataset.ci !== '' ? Number(b.dataset.ci) : ci;
+  switch (act) {
+    case 'list': {
+      const lp = b.dataset.pathL, nv = listify(getVal(lp), b.dataset.kind);
+      setPath(lp, nv); markDirty(); render();
+      const t = document.querySelector(`textarea[data-path="${lp}"]`);
+      if (t) { t.focus(); t.selectionStart = t.selectionEnd = t.value.length; }
+      return;
+    }
+    case 'export': {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], {type: 'application/json'});
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'life-plan-' + iso(new Date()) + '.json';
+        document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      } catch (e) {}
+      return;
+    }
+    case 'refresh': {
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      const y = window.scrollY; render(); window.scrollTo(0, y);
+      if (dirty && api) save();
+      b.textContent = 'Refreshed'; setTimeout(() => { const r = document.querySelector('[data-act="refresh"]'); if (r) r.textContent = '↻ Refresh'; }, 1200);
+      return;
+    }
+    case 'toggle': {
+      const key = b.dataset.key; openSet.has(key) ? openSet.delete(key) : openSet.add(key); render();
+      const nb = document.querySelector(`[data-act="toggle"][data-key="${key}"]`); if (nb) nb.focus();
+      return;
+    }
+    case 'week-prev': viewWeek = addDays(viewWeek || weekStart(), -7); render(); return;
+    case 'week-next': viewWeek = addDays(viewWeek || weekStart(), 7); render(); return;
+    case 'week-today': viewWeek = null; render(); return;
+    case 'view-week': viewWeek = b.dataset.w === weekStart() ? null : b.dataset.w; render(); return;
+    case 'add-sub': {
+      const base = b.dataset.base; getArr(base).push({id: uid(), text: '', done: false});
+      markDirty(); render();
+      const fs = document.querySelectorAll(`input.f[data-path^="${base}."]`); if (fs.length) fs[fs.length - 1].focus();
+      return;
+    }
+    case 'del-sub': getArr(b.dataset.base).splice(k2, 1); break;
+    case 'add-steps': {
+      const ph = phaseForWeek(viewWeek || weekStart()); const t = ph && ph.p.tasks.find(x => x.id === b.dataset.tid);
+      if (!t) return; const arr = getArr(b.dataset.base);
+      (t.steps || []).filter(s => !s.done && String(s.text).trim() && !arr.some(x => x.stepId === s.id)).forEach(s => arr.push({id: uid(), text: s.text, done: false, stepId: s.id}));
+      break;
+    }
+    case 'week-reviewed': { const w = state.weeks[Number(b.dataset.wi)]; if (w) w.reviewed = iso(new Date()); break; }
+    case 'week-reopen': { const w = state.weeks.find(x => x.start === (viewWeek || weekStart())); if (w) delete w.reviewed; break; }
+    case 'loop-urgent': { const l = state.loops[i]; if (!l) return; l.urgent = !l.urgent; break; }
+    case 'loop-move': {
+      const L = state.loops, open = L.map((l, x) => x).filter(x => !L[x].done), k = open.indexOf(i), j = open[k + Number(b.dataset.dir)];
+      if (k < 0 || j == null) return;
+      const id = L[i].id; [L[i], L[j]] = [L[j], L[i]]; markDirty(); render();
+      const again = document.querySelector(`[data-act="loop-move"][data-i="${j}"][data-dir="${b.dataset.dir}"]`) || document.querySelector(`[data-act="loop-move"][data-i="${j}"]`); if (again) again.focus();
+      return;
+    }
+    case 'area-move': {
+      const j = i + Number(b.dataset.dir), A = state.areas; if (j < 0 || j >= A.length) return;
+      [A[i], A[j]] = [A[j], A[i]]; markDirty(); render();
+      const again = document.querySelector(`[data-act="area-move"][data-i="${j}"][data-dir="${b.dataset.dir}"]`) || document.querySelector(`[data-act="area-move"][data-i="${j}"]`); if (again) again.focus();
+      return;
+    }
+    case 'wmove': {
+      const P = state.phases[pi]; if (!P) return;
+      const ws = viewWeek || weekStart(), w = state.weeks.find(x => x.start === ws) || {marks: {}};
+      const dn = t => isDoneW((w.marks || {})[t.id] || {}), me = P.tasks.find(t => t.id === b.dataset.tid);
+      const vis = P.tasks.filter(t => !UPNEXT(t) && !((w.marks || {})[t.id] || {}).skip && me && dn(t) === dn(me));
+      const vi = vis.findIndex(t => t.id === b.dataset.tid), nb = vis[vi + Number(b.dataset.dir)];
+      if (vi < 0 || !nb) return;
+      const a = P.tasks.indexOf(vis[vi]), c = P.tasks.indexOf(nb); [P.tasks[a], P.tasks[c]] = [P.tasks[c], P.tasks[a]];
+      markDirty(); render();
+      const again = document.querySelector(`[data-act="wmove"][data-tid="${b.dataset.tid}"][data-dir="${b.dataset.dir}"]`) || document.querySelector(`[data-act="wmove"][data-tid="${b.dataset.tid}"]`); if (again) again.focus();
+      return;
+    }
+    case 'xmove': {
+      const w = state.weeks[Number(b.dataset.wi)]; if (!w || !w.extra[i]) return;
+      const same = w.extra.map((y, q) => q).filter(q => !!w.extra[q].done === !!w.extra[i].done), j = same[same.indexOf(i) + Number(b.dataset.dir)];
+      if (j == null) return; [w.extra[i], w.extra[j]] = [w.extra[j], w.extra[i]];
+      markDirty(); render();
+      const again = document.querySelector(`[data-act="xmove"][data-i="${j}"][data-dir="${b.dataset.dir}"]`) || document.querySelector(`[data-act="xmove"][data-i="${j}"]`); if (again) again.focus();
+      return;
+    }
+    case 'week-skip': setPath(b.dataset.base + '.skip', true); break;
+    case 'week-unskip': setPath(b.dataset.base + '.skip', false); break;
+    case 'week-add-chapter': {
+      const P = state.phases[pi]; if (!P) return;
+      const t = {id: uid(), text: '', kind: 'Habit', priority: 'Maintain', perWeek: '', serves: '—', target: '', notes: '', steps: [], result: ''};
+      P.tasks.push(t); markDirty(); render();
+      const f = document.querySelector(`#week-body input[data-path="phases.${pi}.tasks.${P.tasks.length - 1}.text"]`); if (f) f.focus();
+      return;
+    }
+    case 'add-wextra': {
+      const w = state.weeks[Number(b.dataset.wi)]; if (!w) return; if (!Array.isArray(w.extra)) w.extra = [];
+      w.extra.push({id: uid(), text: '', done: false, subs: []});
+      markDirty(); render();
+      const fs = document.querySelectorAll(`input.f[data-path^="weeks.${b.dataset.wi}.extra."][data-path$=".text"]`); if (fs.length) fs[fs.length - 1].focus();
+      return;
+    }
+    case 'del-wextra': { const w = state.weeks[Number(b.dataset.wi)]; if (w && w.extra) w.extra.splice(i, 1); break; }
+    case 'add-area': state.areas.push({id: uid(), name: '', notes: ''}); break;
+    case 'add-horizon': {
+      state.horizons.push({id: 'h' + uid(), label: ''}); markDirty(); render();
+      const hl = document.querySelectorAll('.hlabel'); if (hl.length) hl[hl.length - 1].focus();
+      return;
+    }
+    case 'del-horizon': { const h = state.horizons[i]; if (!h) return; state.horizons.splice(i, 1); state.areas.forEach(a => { delete a[h.id]; }); break; }
+    case 'h-left': if (i > 0) { const h = state.horizons.splice(i, 1)[0]; state.horizons.splice(i - 1, 0, h); } break;
+    case 'h-right': if (i < state.horizons.length - 1) { const h = state.horizons.splice(i, 1)[0]; state.horizons.splice(i + 1, 0, h); } break;
+    case 'del-area': state.areas.splice(i, 1); break;
+    case 'add-phase': state.phases.push({id: uid(), name: 'New chapter', start: '', end: '', approx: true, status: 'Outline', goal: '', learning: '', tasks: []}); break;
+    case 'del-phase': state.phases.splice(i, 1); break;
+    case 'add-task': if (pi >= 0) state.phases[pi].tasks.push({id: uid(), text: '', kind: 'Habit', priority: 'Maintain', perWeek: '', serves: '—', target: '', notes: '', steps: [], result: ''}); break;
+    case 'del-task': if (pi >= 0) state.phases[pi].tasks.splice(i, 1); break;
+    case 'add-step': {
+      if (pi < 0) return;
+      const t = state.phases[pi].tasks[i]; t.steps.push({id: uid(), text: '', done: false}); openSet.add('t:' + t.id);
+      markDirty(); render();
+      const fs = document.querySelectorAll(`[data-path^="phases.${pi}.tasks.${i}.steps."][data-path$=".text"]`);
+      if (fs.length) fs[fs.length - 1].focus();
+      return;
+    }
+    case 'del-step': if (pi >= 0) state.phases[pi].tasks[i].steps.splice(k2, 1); break;
+    case 'add-loop': state.loops.push({id: uid(), done: false, item: '', next: '', waiting: '', deadline: '', notes: '', steps: []}); break;
+    case 'task-up': if (pi >= 0 && i > 0) { const a = state.phases[pi].tasks; [a[i - 1], a[i]] = [a[i], a[i - 1]]; } break;
+    case 'task-down': if (pi >= 0) { const a = state.phases[pi].tasks; if (i < a.length - 1) [a[i + 1], a[i]] = [a[i], a[i + 1]]; } break;
+    case 'task-to-logistics': {
+      if (ci < 0) return;
+      const t = state.phases[ci].tasks[i]; if (!t) return;
+      const f = {next: '', waiting: '', deadline: ''}, keep = [];
+      String(t.notes || '').split('\n').forEach(line => {
+        const m = line.match(/^(Next action|Waiting on|Deadline):\s*(.*)$/);
+        if (m) f[{'Next action': 'next', 'Waiting on': 'waiting', 'Deadline': 'deadline'}[m[1]]] = m[2]; else keep.push(line);
+      });
+      if (!f.deadline) { const d = String(t.target || '').match(/^Done by:\s*(.*)$/); if (d) f.deadline = d[1]; }
+      const l = {id: uid(), done: false, item: t.text, next: f.next, waiting: f.waiting, deadline: f.deadline, notes: keep.join('\n').trim(), steps: (t.steps || []).map(s => ({id: uid(), text: s.text, done: !!s.done}))};
+      state.loops.push(l); state.phases[ci].tasks.splice(i, 1); openSet.add('l:' + l.id);
+      markDirty(); render();
+      goTo('loops');
+      return;
+    }
+    case 'loop-to-chapter': {
+      if (ci < 0) return;
+      const l = state.loops[i]; if (!l) return;
+      const notes = [l.next && 'Next action: ' + l.next, l.waiting && 'Waiting on: ' + l.waiting, l.deadline && 'Deadline: ' + l.deadline, l.notes].filter(x => x && String(x).trim()).join('\n');
+      const t = {id: uid(), text: l.item, kind: 'Project', priority: 'Maintain', perWeek: '', serves: 'Logistics', target: l.deadline ? 'Done by: ' + l.deadline : '', notes, steps: (l.steps || []).map(s => ({id: uid(), text: s.text, done: !!s.done})), result: ''};
+      state.phases[ci].tasks.push(t); state.loops.splice(i, 1); openSet.add('t:' + t.id);
+      markDirty(); render();
+      goTo('now');
+      return;
+    }
+    case 'del-loop': state.loops.splice(i, 1); break;
+    case 'clear-done': { const today = iso(new Date()); state.loopArchive = state.loops.filter(l => l.done).map(l => Object.assign({}, l, {archivedOn: today})).concat(state.loopArchive); state.loops = state.loops.filter(l => !l.done); openSet.add('loop-arch'); break; }
+    case 'arch-restore': { const a = state.loopArchive.splice(i, 1)[0]; if (a) { delete a.archivedOn; state.loops.push(a); } break; }
+    case 'arch-del': state.loopArchive.splice(i, 1); break;
+    case 'add-park': state.parking.push({text: ''}); break;
+    case 'del-park': state.parking.splice(i, 1); break;
+    case 'add-dtask': state.daily.tasks.push({id: uid(), text: '', done: false, for: ''}); break;
+    case 'del-dtask': state.daily.tasks.splice(i, 1); break;
+    case 'more-arch': archLimit += 30; render(); return;
+    case 'arch-day': {
+      const d = state.daily, today = iso(new Date());
+      const kept = d.tasks.filter(t => String(t.text).trim()).map(t => ({text: t.text, done: !!t.done, for: t.for || ''}));
+      if (kept.length) {
+        const top = state.dailyArchive[0];
+        if (top && top.date === d.date) top.tasks = top.tasks.concat(kept);
+        else state.dailyArchive.unshift({date: d.date, archivedOn: today, tasks: kept});
+      }
+      const nextDate = d.date >= today ? addDays(d.date, 1) : today;
+      const carry = state.dailyCarry !== false ? d.tasks.filter(t => !t.done && String(t.text).trim()).map(t => ({id: uid(), text: t.text, done: false, for: t.for || ''})) : [];
+      state.daily = {date: nextDate, tasks: carry};
+      break;
+    }
+    case 'open-close': closing = true; render(); document.querySelector('.close-panel')?.scrollIntoView({block: 'nearest'}); return;
+    case 'cancel-close': closing = false; render(); return;
+    case 'undo-close': if (undoSnap) { state.phases = JSON.parse(undoSnap); undoSnap = null; } break;
+    case 'confirm-close': {
+      if (ci < 0) return;
+      undoSnap = JSON.stringify(state.phases);
+      const p = state.phases[ci]; p.status = 'Done'; p.closedOn = iso(new Date());
+      const n = state.phases.findIndex((q, k) => k > ci && q.status !== 'Done');
+      if (n >= 0) {
+        const np = state.phases[n]; np.status = 'Current';
+        p.tasks.filter(t => t.result === 'Carry over' || UPNEXT(t)).forEach(t => {
+          if (!np.tasks.some(u => u.text.trim().toLowerCase() === t.text.trim().toLowerCase()))
+            np.tasks.push({id: uid(), text: t.text, kind: t.kind, priority: UPNEXT(t) ? 'Maintain' : t.priority, perWeek: t.perWeek, serves: t.serves, target: t.target, notes: t.notes, steps: t.steps.filter(s => !s.done).map(s => ({id: uid(), text: s.text, done: false})), result: ''});
+        });
+        const nn = state.phases.findIndex((q, k) => k > n && q.status !== 'Done');
+        if (nn >= 0 && state.phases[nn].status === 'Outline') state.phases[nn].status = 'Next';
+      }
+      closing = false; break;
+    }
+    default: return;
+  }
+  markDirty(); render();
+  if (act === 'task-up' || act === 'task-down') {
+    const ni = act === 'task-up' ? i - 1 : i + 1;
+    const cs = `[data-ci="${pi}"]`, nb = document.querySelector(`[data-act="${act}"][data-i="${ni}"]${cs}`) || document.querySelector(`[data-act="${act === 'task-up' ? 'task-down' : 'task-up'}"][data-i="${ni}"]${cs}`);
+    if (nb) nb.focus();
+  }
+  if (act === 'add-task' && pi !== ci) { const ts = document.querySelectorAll('.next-body .tk .row:not(.head)'); const f = ts.length && ts[ts.length - 1].querySelector('input.f'); if (f) { f.focus(); return; } }
+  if (act.startsWith('add-')) {
+    const sec = secId && document.getElementById(secId);
+    const last = sec && sec.querySelector('.card .row:last-child');
+    const f = last && last.querySelector('input.f:not([type="date"]):not([type="number"]), textarea.f');
+    if (f) f.focus();
+  }
+});
+
+/* ---------- saving ---------- */
+function setStatus(s){
+  const el = $('#save'); el.dataset.s = s;
+  el.textContent = {saved: 'Saved', saving: 'Saving…', unsaved: 'Unsaved changes', local: 'Saved in this browser only', readonly: 'Read-only here'}[s];
+}
+function backup(){ try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+function markDirty(){
+  state.updatedAt = Date.now(); backup(); dirty = true;
+  if (!api) { setStatus('local'); return; }
+  setStatus('unsaved'); clearTimeout(timer); timer = setTimeout(save, 2500);
+}
+async function save(){
+  clearTimeout(timer);
+  if (!api || !dirty) return;
+  if (inflight) { again = true; return; }
+  inflight = true; dirty = false; setStatus('saving');
+  try {
+    await api.publish({'plan.json': {content: JSON.stringify(state), contentType: 'application/json'}});
+    retried = false;
+    setStatus(dirty ? 'unsaved' : 'saved');
+  } catch (err) {
+    const code = err && err.code;
+    dirty = true;
+    if (code === 'conflict') { setStatus('saving'); }
+    else if (code === 'rate_limited') { setStatus('unsaved'); timer = setTimeout(save, 15000); }
+    else if (code === 'upstream_error' && !retried) { retried = true; setStatus('unsaved'); timer = setTimeout(save, 2000 + Math.random() * 2000); }
+    else if (code === 'not_writer' || code === 'not_granted' || code === 'consent_required') { api = null; setStatus('readonly'); }
+    else { api = null; setStatus('local'); }
+  } finally {
+    inflight = false;
+    if (again) { again = false; if (dirty) timer = setTimeout(save, 800); }
+  }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && dirty && api) save(); });
+
+async function connect(tries){
+  try {
+    if (window.claude && typeof window.claude.use === 'function') api = await window.claude.use('artifact');
+    else if (tries < 6) { setTimeout(() => connect(tries + 1), 400); return; }
+  } catch (e) { api = null; }
+  if (api && localNewer) { dirty = true; setStatus('unsaved'); save(); }
+  else setStatus(api ? 'saved' : 'local');
+}
+
+async function load(){
+  let server = null, local = null;
+  try { const r = await fetch('plan.json', {cache: 'no-store'}); if (r.ok) server = await r.json(); } catch (e) {}
+  try { local = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) {}
+  state = server || JSON.parse(JSON.stringify(SEED));
+  if (local && local.updatedAt && local.updatedAt > (state.updatedAt || 0)) { state = local; localNewer = true; }
+  migrate();
+  render();
+  route();
+  connect(0);
+}
+load();
+</script>
+</body>
+</html>
